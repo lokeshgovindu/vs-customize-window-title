@@ -26,7 +26,7 @@ namespace ErwinMayerLabs.RenameVSWindowTitle {
                 sb.Append("<p style='font-style: italic'>Tip: clicking on a tag will copy it to the clipboard.</p>");
                 sb.Append("<table><thead><tr><th>Tag</th><th>Description</th></tr></thead><tbody>");
                 foreach (var tag in CustomizeVSWindowTitle.CurrentPackage.SupportedTags) {
-                    var localizedDescription = Resources.ResourceManager.GetString("tag_" + tag.Replace(":", ""));
+                    var localizedDescription = Globals.GetTagDescription(tag);
 
                     sb.AppendFormat("<tr><td onclick=\'selectText(this);copyText(\"{0}\");\'><strong>[{0}]</strong></td>", tag);
                     sb.AppendFormat("<td>{0}</td></tr>", localizedDescription);

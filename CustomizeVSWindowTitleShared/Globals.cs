@@ -26,6 +26,22 @@ namespace ErwinMayerLabs.RenameVSWindowTitle {
         public const string PatternIfDesignModeTag = "PatternIfDesignMode";
         public const string GitWorkingDirectoryTag = "GitWorkingDirectory";
 
+        /// <summary>
+        /// Description shown for a tag on the Supported tags page and in the pattern editor. Tags for the user's
+        /// own scripts have no resource string, so they get a generated one.
+        /// </summary>
+        public static string GetTagDescription(string tag) {
+            var description = CustomizeVSWindowTitleSharedResources.Properties.Resources.ResourceManager.GetString("tag_" + tag.Replace(":", ""));
+            if (!string.IsNullOrEmpty(description)) {
+                return description;
+            }
+            const string scriptPrefix = "script:";
+            if (tag.StartsWith(scriptPrefix, StringComparison.Ordinal)) {
+                return "Output of your '" + tag.Substring(scriptPrefix.Length) + "' script, managed on the Scripts page.";
+            }
+            return string.Empty;
+        }
+
         public static readonly Regex IndexRegex = new Regex(@"^:?(?<index>-?[0-9]+)$", RegexOptions.Compiled);
         public static readonly Regex RangeRegex = new Regex(@"^:(?<startIndex>-?[0-9]+):(?<endIndex>-?[0-9]+)$", RegexOptions.Compiled);
 

@@ -48,7 +48,8 @@ namespace ErwinMayerLabs.RenameVSWindowTitle {
     [ProvideMenuResource("Menus.ctmenu", 1)]
     [ProvideOptionPage(typeof(GlobalSettingsPageGrid), "Customize VS Window Title", "Global rules", 0, 0, true)]
     [ProvideOptionPage(typeof(SettingsOverridesPageGrid), "Customize VS Window Title", "Solution-specific overrides", 51, 500, true)]
-    [ProvideOptionPage(typeof(SupportedTagsGrid), "Customize VS Window Title", "Supported tags", 101, 1000, true)]
+    [ProvideOptionPage(typeof(ScriptsPageGrid), "Customize VS Window Title", "Scripts", 101, 1000, true)]
+    [ProvideOptionPage(typeof(SupportedTagsGrid), "Customize VS Window Title", "Supported tags", 151, 1500, true)]
     [Guid(GuidList.guidCustomizeVSWindowTitlePkgString)]
     public sealed class CustomizeVSWindowTitle : AsyncPackage {
         public CustomizeVSWindowTitle() {
@@ -85,11 +86,11 @@ namespace ErwinMayerLabs.RenameVSWindowTitle {
                 new WorkspaceOwnerNameResolver(),
                 new VsProcessIdResolver(),
                 new EnvResolver(),
+                new ScriptResolver(),
                 new DebuggedProcessesArgsResolver("debuggedProcesses"),
                 new DebuggedProcessesArgsResolver("debuggedProcessesArgs"),
                 new TfsBranchNameResolver()
             };
-            this.SupportedTags = this.TagResolvers.SelectMany(r => r.TagNames).ToArray();
             this.SimpleTagResolvers = this.TagResolvers.OfType<ISimpleTagResolver>().ToDictionary(t => t.TagName, t => t);
         }
 
@@ -191,7 +192,11 @@ namespace ErwinMayerLabs.RenameVSWindowTitle {
         private readonly List<ITagResolver> TagResolvers;
         private readonly Dictionary<string, ISimpleTagResolver> SimpleTagResolvers;
 
-        public readonly string[] SupportedTags;
+        /// <summary>
+        /// Recomputed on each access rather than cached, so scripts added on the Scripts page show up straight
+        /// away in the pattern editor and on the Supported tags page.
+        /// </summary>
+        public string[] SupportedTags => this.TagResolvers.SelectMany(r => r.TagNames).ToArray();
 
         private void OnIdeEvent(Window gotfocus, Window lostfocus) {
             this.OnIdeEvent();
@@ -537,6 +542,8 @@ namespace ErwinMayerLabs.RenameVSWindowTitle {
         public const int DefaultClosestParentDepth = 1;
         public const int DefaultFarthestParentDepth = 1;
         public const int DefaultResetTitleTimerMsPeriod = 5000;
+        public const int DefaultScriptTimeoutMs = 2000;
+        public const int DefaultScriptCacheMsPeriod = 5000;
 
         private string GetPattern(string solutionFullName, bool useDefault, SettingsSet settingsOverride) {
             var settings = this.UiSettings;

@@ -39,6 +39,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Resolvers\IdeResolver.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Resolvers\PathResolver.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Resolvers\ProjectResolver.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Resolvers\ScriptResolver.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Resolvers\SolutionResolver.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Resolvers\StartupProjectNamesResolver.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Resolvers\SvnResolver.cs" />
@@ -54,6 +55,16 @@
     <Compile Include="$(MSBuildThisFileDirectory)SettingsOverridesPageGrid.cs">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="$(MSBuildThisFileDirectory)ScriptsControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="$(MSBuildThisFileDirectory)ScriptsControl.Designer.cs">
+      <DependentUpon>ScriptsControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="$(MSBuildThisFileDirectory)ScriptsPageGrid.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="$(MSBuildThisFileDirectory)ScriptStore.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SettingsSet.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SettingsWatcher.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SupportedTagsControl.cs">

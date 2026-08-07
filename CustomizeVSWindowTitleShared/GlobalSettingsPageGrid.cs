@@ -122,6 +122,18 @@ namespace ErwinMayerLabs.RenameVSWindowTitle {
         [DefaultValue("/")]
         public string SvnDirectorySeparator { get; set; } = "/";
 
+        [Category("Scripts")]
+        [DisplayName("Script timeout")]
+        [Description("Default: 2000ms. A script that takes longer than this is killed and the previously resolved value is kept.")]
+        [DefaultValue(CustomizeVSWindowTitle.DefaultScriptTimeoutMs)]
+        public int ScriptTimeoutMs { get; set; } = CustomizeVSWindowTitle.DefaultScriptTimeoutMs;
+
+        [Category("Scripts")]
+        [DisplayName("Script cache duration")]
+        [Description("Default: 5000ms. Minimum delay between two runs of the same script. Titles are recomputed very often, so lower values mean more script executions.")]
+        [DefaultValue(CustomizeVSWindowTitle.DefaultScriptCacheMsPeriod)]
+        public int ScriptCacheMsPeriod { get; set; } = CustomizeVSWindowTitle.DefaultScriptCacheMsPeriod;
+
         [Category("Debug")]
         [DisplayName("Enable debug mode")]
         [Description("Default: false. Set to true to activate debug output to Output window.")]

@@ -214,6 +214,12 @@
   <data name="tag_projectName" xml:space="preserve">
     <value>Active project name.</value>
   </data>
+  <data name="tag_scriptName" xml:space="preserve">
+    <value>First line of the standard output of the script called Name, created and edited on the Scripts page. [script:branchInfo] runs branchInfo.ps1, .cmd, .bat, .exe, .py or .sh, in that order of preference. The script runs in the solution folder and receives the current context through CVSWT_* environment variables. Its output is cached and refreshed in the background, so a new value appears on the next title update.</value>
+  </data>
+  <data name="tag_scriptNameArgs" xml:space="preserve">
+    <value>Same as [script:Name], with Args passed to the script as command line arguments (e.g. [script:branchInfo:--short]). Do not use '[' or ']' in Args to avoid parsing conflicts.</value>
+  </data>
   <data name="tag_solutionName" xml:space="preserve">
     <value>Active solution name.</value>
   </data>

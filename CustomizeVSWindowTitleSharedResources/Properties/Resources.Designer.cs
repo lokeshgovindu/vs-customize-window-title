@@ -409,6 +409,24 @@ namespace ErwinMayerLabs.CustomizeVSWindowTitleSharedResources.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to First line of the standard output of the script called Name, taken from the scripts directory set in the global settings. [script:branchInfo] runs branchInfo.ps1, .cmd, .bat or .exe; other file types Windows can open must be named with their extension..
+        /// </summary>
+        public static string tag_scriptName {
+            get {
+                return ResourceManager.GetString("tag_scriptName", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Same as [script:Name], with Args passed to the script as command line arguments..
+        /// </summary>
+        public static string tag_scriptNameArgs {
+            get {
+                return ResourceManager.GetString("tag_scriptNameArgs", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Active solution name..
         /// </summary>
         public static string tag_solutionName {
